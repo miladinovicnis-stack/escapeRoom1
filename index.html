@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="sr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Escape Room Challenge</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark">ER</div>
+      <div>
+        <p class="eyebrow">DIGITALNA IGRA</p>
+        <h1>ESCAPE ROOM <span>CHALLENGE</span></h1>
+      </div>
+      <div class="top-tag">6 ZADATAKA</div>
+    </header>
+
+    <section id="welcome-screen" class="panel welcome-screen">
+      <div class="welcome-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="lock-symbol">⌑</div>
+        <div class="welcome-number">06</div>
+      </div>
+      <p class="eyebrow">TVOJA MISIJA POČINJE</p>
+      <h2>Možeš li da pronađeš<br><span>šest tajnih brojeva?</span></h2>
+      <p class="intro">Pažljivo pogledaj svaku sliku, pročitaj pitanje i pronađi tačan odgovor. Vreme je ograničeno!</p>
+      <div class="rules-grid">
+        <div><strong>15:00</strong><small>ukupno vreme</small></div>
+        <div><strong>18</strong><small>maksimalno poena</small></div>
+        <div><strong>6</strong><small>tajnih zadataka</small></div>
+      </div>
+      <button id="start-button" class="primary-button">ZAPOČNI MISIJU <span>→</span></button>
+      <p class="small-note">Pažnja: vreme počinje da teče kada pokreneš misiju.</p>
+    </section>
+
+    <section id="game-screen" class="hidden">
+      <div class="status-row">
+        <div class="timer-card">
+          <span class="status-label">PREOSTALO VREME</span>
+          <strong id="timer">15:00</strong>
+        </div>
+        <div class="score-card">
+          <span class="status-label">OSVOJENI POENI</span>
+          <strong><span id="score">0</span><small> / 18</small></strong>
+        </div>
+      </div>
+
+      <div class="progress-panel">
+        <div class="progress-heading">
+          <span>NAPREDAK MISIJE</span>
+          <strong id="progress-label">0 / 6 rešeno</strong>
+        </div>
+        <div class="task-track" id="task-track" aria-label="Napredak kroz zadatke"></div>
+      </div>
+
+      <article class="panel task-panel">
+        <div class="task-heading">
+          <div>
+            <p class="eyebrow" id="task-kicker">ZADATAK 1 OD 6</p>
+            <h2 id="task-title">Pronađi tajni broj</h2>
+          </div>
+          <span class="task-number" id="task-number">01</span>
+        </div>
+
+        <div class="image-frame">
+          <img id="task-image" src="images/slika1.jpg" alt="Slika zadatka">
+          <div id="image-placeholder" class="image-placeholder hidden">
+            <span>SLIKA ZADATKA</span>
+            <small>Dodaj svoju sliku u folder images</small>
+          </div>
+        </div>
+
+        <div class="question-box">
+          <span class="question-label">TVOJ ZADATAK</span>
+          <p id="task-question"></p>
+        </div>
+
+        <form id="answer-form" class="answer-form">
+          <label for="answer-input">Unesi odgovor</label>
+          <div class="answer-controls">
+            <input id="answer-input" type="text" autocomplete="off" placeholder="Upiši odgovor..." required>
+            <button class="primary-button check-button" type="submit">PROVERI</button>
+          </div>
+        </form>
+
+        <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+
+        <div class="hint-area">
+          <div class="hint-heading">
+            <div>
+              <span class="question-label">POMOĆ</span>
+              <h3>Treba ti mali trag?</h3>
+            </div>
+            <span id="hint-points" class="hint-points">Do 3 poena</span>
+          </div>
+          <div class="hint-buttons">
+            <button id="hint1-button" type="button" class="hint-button">OTKRIJ HINT 1 <b>−1 poen</b></button>
+            <button id="hint2-button" type="button" class="hint-button" disabled>OTKRIJ HINT 2 <b>−1 poen</b></button>
+          </div>
+          <div id="hint1-text" class="hint-text hidden"></div>
+          <div id="hint2-text" class="hint-text hint-two hidden"></div>
+        </div>
+
+        <div class="mistake-row">
+          <span>Pogrešni pokušaji zaredom: <strong id="mistakes">0 / 5</strong></span>
+          <span id="lock-message"></span>
+        </div>
+      </article>
+      <p class="footer-note">Svaki zadatak rešavaš samostalno. Srećno!</p>
+    </section>
+
+    <section id="result-screen" class="panel result-screen hidden">
+      <div class="result-icon" id="result-icon">✦</div>
+      <p class="eyebrow">REZULTAT MISIJE</p>
+      <h2 id="result-title">Misija završena!</h2>
+      <p id="result-subtitle" class="intro"></p>
+      <div class="final-score"><strong id="final-score">0</strong><span> / 18 POENA</span></div>
+      <div class="result-stats">
+        <div><span>Vreme</span><strong id="final-time">00:00</strong></div>
+        <div><span>Rešeni zadaci</span><strong id="final-solved">0 / 6</strong></div>
+        <div><span>Pogrešni pokušaji</span><strong id="final-mistakes">0</strong></div>
+      </div>
+      <p class="result-message" id="result-message"></p>
+      <button id="restart-button" class="primary-button">POKRENI PONOVO <span>↻</span></button>
+    </section>
+
+    <footer class="site-footer">ESCAPE ROOM CHALLENGE <span>•</span> THINK. SEARCH. SOLVE.</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
